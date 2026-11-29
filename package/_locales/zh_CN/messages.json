@@ -1,0 +1,53 @@
+{
+    "appName": {
+        "message": "KeyPiP"
+    },
+    "appDescription": {
+        "message": "快捷键控制画中画小窗口视频"
+    },
+    "backward": {
+        "message": "后退"
+    },
+    "forward": {
+        "message": "前进"
+    },
+    "volumeUp": {
+        "message": "音量增"
+    },
+    "volumeDown": {
+        "message": "音量减"
+    },
+    "exit": {
+        "message": "退出小窗口模式"
+    },
+    "reopen": {
+        "message": "重新打开小窗口模式"
+    },
+    "playPause": {
+        "message": "播放暂停"
+    },
+    "ff_fb": {
+        "message": "前进/后退间隔: "
+    },
+    "sec": {
+        "message": "秒"
+    },
+    "up_down": {
+        "message": "音量增减间隔: "
+    },
+    "list": {
+        "message": "播放列表时不退出小窗口"
+    },
+    "shortcut": {
+        "message": "快捷键设置"
+    },
+    "ok": {
+        "message": "确定"
+    },
+    "saving": {
+        "message": "保存中"
+    },
+    "storage_error": {
+        "message": "无法访问设置。请重试。"
+    }
+}

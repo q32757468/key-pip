@@ -1,0 +1,77 @@
+{
+  "name": "__MSG_appName__",
+  "description": "__MSG_appDescription__",
+  "default_locale": "zh_CN",
+  "version": "0.4.1",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "19": "assets/icon19.png",
+      "32": "assets/icon32.png",
+      "38": "assets/icon38.png"
+    }
+  },
+  "commands": {
+    "backward": {
+      "description": "__MSG_backward__",
+      "suggested_key": {
+        "windows": "Ctrl+Left",
+        "mac": "Command+Left",
+        "chromeos": "Ctrl+Left",
+        "linux": "Ctrl+Left"
+      }
+    },
+    "forward": {
+      "description": "__MSG_forward__",
+      "suggested_key": {
+        "windows": "Ctrl+Right",
+        "mac": "Command+Right",
+        "chromeos": "Ctrl+Right",
+        "linux": "Ctrl+Right"
+      }
+    },
+    "volumeUp": {
+      "description": "__MSG_volumeUp__"
+    },
+    "volumeDown": {
+      "description": "__MSG_volumeDown__"
+    },
+    "exit": {
+      "description": "__MSG_exit__"
+    },
+    "reopen": {
+      "description": "__MSG_reopen__"
+    },
+    "play": {
+      "description": "__MSG_playPause__",
+      "suggested_key": {
+        "windows": "Ctrl+Space",
+        "mac": "Command+Space",
+        "chromeos": "Ctrl+Space",
+        "linux": "Ctrl+Space"
+      }
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "minimum_chrome_version": "95",
+  "manifest_version": 3
+}

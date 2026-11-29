@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body style="overflow: hidden;">
+  <div style="display: flex;">
+    <div style="flex: 0 0 auto;">
+      <div style="margin:1rem;">
+        <label class="i18n" data-i18n="ff_fb" for="time">forward/backward: </label>
+        <input type="number" id="time" name="time" min="1" value="5" style="width: 3rem;text-align: center;"><label class="i18n" data-i18n="sec" for="time">
+          second(s)</label>
+      </div>
+      <div style="margin: 1rem;">
+        <label class="i18n" data-i18n="up_down" for="volume">volume up/down: </label>
+        <input type="number" id="volume" name="volume" min="1" max="100" value="5" style="width: 3rem;text-align: center;"><label for="volume">
+          %</label>
+      </div>
+      <div style="margin: 1rem;">
+        <label for="list" class="i18n" data-i18n="list">keep in pip when play list: </label>
+        <input type="checkbox" id="list" name="list">
+      </div>
+
+      <div style="margin: 1rem;">
+        <button id="shortcut" class="i18n" data-i18n="shortcut">shortcut settings</button>
+      </div>
+    </div>
+    <div style="flex: 0 0 auto; align-items: flex-end; display: flex; margin: 1rem;">
+      <span id="save-error" role="alert" hidden></span>
+      <button id="ok" class="i18n" data-i18n="ok" style="width: 5rem; height: 3rem;" disabled></button>
+    </div>
+  </div>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+
+</html>

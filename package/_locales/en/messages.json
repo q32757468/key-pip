@@ -1,0 +1,53 @@
+{
+    "appName": {
+        "message": "KeyPiP"
+    },
+    "appDescription": {
+        "message": "Picture-in-Picture with shortcuts control."
+    },
+    "backward": {
+        "message": "backward"
+    },
+    "forward": {
+        "message": "forward"
+    },
+    "volumeUp": {
+        "message": "volume up"
+    },
+    "volumeDown": {
+        "message": "volume down"
+    },
+    "exit": {
+        "message": "exit Picture-in-Picture mode"
+    },
+    "reopen": {
+        "message": "reopen Picture-in-Picture mode"
+    },
+    "playPause": {
+        "message": "play and pause"
+    },
+    "ff_fb": {
+        "message": "forward / backward: "
+    },
+    "sec": {
+        "message": "second(s)"
+    },
+    "up_down": {
+        "message": "volume up / down: "
+    },
+    "list": {
+        "message": "keep in pip when playing list: "
+    },
+    "shortcut": {
+        "message": "go to shortcut settings"
+    },
+    "ok": {
+        "message": "ok"
+    },
+    "saving": {
+        "message": "saving..."
+    },
+    "storage_error": {
+        "message": "Settings storage is unavailable. Please try again."
+    }
+}
