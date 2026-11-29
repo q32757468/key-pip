@@ -49,5 +49,62 @@
     },
     "storage_error": {
         "message": "无法访问设置。请重试。"
+    },
+    "options_title": {
+        "message": "KeyPiP 设置"
+    },
+    "basic_settings": {
+        "message": "基础设置"
+    },
+    "saved": {
+        "message": "已保存"
+    },
+    "edge_shortcut_title": {
+        "message": "Edge 受限快捷键命令生成"
+    },
+    "edge_shortcut_notice": {
+        "message": "提示：在 Edge 浏览器的「扩展快捷键」页面中，许多键位组合（如 Alt + 方向键等）会受到限制无法直接录入，且扩展选项页无权限直接写入浏览器快捷键。此外，在 Edge 中切换快捷键作用范围时会重新校验并清除不合法的快捷键——因此如需设置为「全局」命令，请先在 edge://extensions/shortcuts 设置一个合法快捷键并切换为「全局」，然后再执行下方生成的命令进行覆盖。"
+    },
+    "command_label": {
+        "message": "选择命令"
+    },
+    "executeAction": {
+        "message": "激活扩展"
+    },
+    "shortcut_input_label": {
+        "message": "快捷键录入"
+    },
+    "shortcut_placeholder": {
+        "message": "点击聚焦后，按下「辅助按键 + 任意按键」"
+    },
+    "clear_shortcut": {
+        "message": "清除"
+    },
+    "shortcut_need_modifier": {
+        "message": "请至少包含一个辅助按键（Ctrl / Alt / Shift / Command）+ 任意按键"
+    },
+    "shortcut_ready_hint": {
+        "message": "已录入快捷键，请复制下方命令到扩展管理页控制台手动设置"
+    },
+    "generated_command_label": {
+        "message": "生成的设置命令"
+    },
+    "generated_command_placeholder": {
+        "message": "// 选择命令并在上方录入快捷键后，将在此生成可执行命令"
+    },
+    "open_extensions": {
+        "message": "打开扩展管理页"
+    },
+    "copy_command": {
+        "message": "复制命令"
+    },
+    "copied": {
+        "message": "已复制！请去控制台粘贴执行"
+    },
+    "copy_failed": {
+        "message": "复制失败，请手动选中上方命令复制"
+    },
+    "manual_steps": {
+        "message": "操作步骤：1.（如需全局生效）先在 edge://extensions/shortcuts 为目标命令绑定一个合法快捷键并将右侧范围切换为「全局」；2. 在上方录入实际想要的快捷键并点击「复制命令」；3. 打开 edge://extensions 开启右上角「开发人员模式」，按 F12 切到「控制台」粘贴命令回车执行，再到 edge://extensions/shortcuts 确认结果。"
     }
 }

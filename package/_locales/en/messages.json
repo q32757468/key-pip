@@ -49,5 +49,62 @@
     },
     "storage_error": {
         "message": "Settings storage is unavailable. Please try again."
+    },
+    "options_title": {
+        "message": "KeyPiP Settings"
+    },
+    "basic_settings": {
+        "message": "General Settings"
+    },
+    "saved": {
+        "message": "Saved"
+    },
+    "edge_shortcut_title": {
+        "message": "Edge Restricted Shortcut Helper"
+    },
+    "edge_shortcut_notice": {
+        "message": "Note: In Microsoft Edge's shortcuts page, many key combinations (such as Alt + Arrow keys) are restricted and cannot be bound directly, and extension pages cannot modify browser shortcuts directly. Also, switching scope in Edge validates and clears restricted shortcuts—so if you need a \"Global\" shortcut, first bind an allowed shortcut and switch it to \"Global\" in edge://extensions/shortcuts, then run the generated command below to override it."
+    },
+    "command_label": {
+        "message": "Command"
+    },
+    "executeAction": {
+        "message": "Activate extension"
+    },
+    "shortcut_input_label": {
+        "message": "Shortcut"
+    },
+    "shortcut_placeholder": {
+        "message": "Focus here and press Modifier + Any key"
+    },
+    "clear_shortcut": {
+        "message": "Clear"
+    },
+    "shortcut_need_modifier": {
+        "message": "Must include at least one modifier key (Ctrl / Alt / Shift / Command) + any key"
+    },
+    "shortcut_ready_hint": {
+        "message": "Shortcut captured. Copy the command below and run it manually in the Extensions console."
+    },
+    "generated_command_label": {
+        "message": "Generated Command"
+    },
+    "generated_command_placeholder": {
+        "message": "// Select a command and capture a shortcut above to generate the command"
+    },
+    "open_extensions": {
+        "message": "Open Extensions Page"
+    },
+    "copy_command": {
+        "message": "Copy Command"
+    },
+    "copied": {
+        "message": "Copied! Paste and run in Console"
+    },
+    "copy_failed": {
+        "message": "Copy failed. Please select and copy the command manually."
+    },
+    "manual_steps": {
+        "message": "Steps: 1. (For Global scope) First bind an allowed shortcut in edge://extensions/shortcuts and switch its scope to \"Global\". 2. Capture your desired shortcut above and click \"Copy Command\". 3. Open edge://extensions, enable Developer mode, press F12 for Console, paste and run the command, then verify in edge://extensions/shortcuts."
     }
 }

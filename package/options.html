@@ -2,35 +2,368 @@
 <html>
 
 <head>
+  <meta charset="utf-8">
+  <title data-i18n="options_title">KeyPiP Settings</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card-bg: #ffffff;
+      --border: #d0d7de;
+      --divider: #eef1f4;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-hover: #0860ca;
+      --btn-bg: #f6f8fa;
+      --btn-hover: #eaeef2;
+      --code-bg: #f6f8fa;
+      --notice-bg: #fff8c5;
+      --notice-border: #e5c65c;
+      --notice-text: #5c4500;
+      --danger: #cf222e;
+      --success: #1a7f37;
+      --focus-ring: rgba(9, 105, 218, 0.18);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card-bg: #161b22;
+        --border: #30363d;
+        --divider: #21262d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #2f81f7;
+        --accent-hover: #388bfd;
+        --btn-bg: #21262d;
+        --btn-hover: #30363d;
+        --code-bg: #0d1117;
+        --notice-bg: rgba(187, 128, 9, 0.15);
+        --notice-border: rgba(187, 128, 9, 0.4);
+        --notice-text: #e3b341;
+        --danger: #f85149;
+        --success: #3fb950;
+        --focus-ring: rgba(47, 129, 247, 0.25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 18px 20px;
+      width: 640px;
+      max-width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .field-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stack-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .stack-label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--card-bg);
+      font-family: inherit;
+    }
+
+    input[type="number"] {
+      width: 68px;
+      text-align: center;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+    }
+
+    #edge-shortcut {
+      flex: 1;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    .unit {
+      color: var(--muted);
+      font-size: 13px;
+      min-width: 24px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--btn-bg);
+      color: var(--text);
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--btn-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .notice {
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      color: var(--notice-text);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .hint {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hint.is-error {
+      color: var(--danger);
+    }
+
+    .hint.is-success {
+      color: var(--success);
+    }
+
+    .code-box {
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--code-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .code-box.is-empty {
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .status-text {
+      font-size: 12.5px;
+      color: var(--success);
+    }
+
+    .status-text.is-error {
+      color: var(--danger);
+    }
+
+    .steps {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
 </head>
 
-<body style="overflow: hidden;">
-  <div style="display: flex;">
-    <div style="flex: 0 0 auto;">
-      <div style="margin:1rem;">
+<body>
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title" data-i18n="basic_settings">General Settings</h2>
+
+      <div class="field">
         <label class="i18n" data-i18n="ff_fb" for="time">forward/backward: </label>
-        <input type="number" id="time" name="time" min="1" value="5" style="width: 3rem;text-align: center;"><label class="i18n" data-i18n="sec" for="time">
-          second(s)</label>
+        <div class="field-control">
+          <input type="number" id="time" name="time" min="1" value="5">
+          <label class="i18n unit" data-i18n="sec" for="time">second(s)</label>
+        </div>
       </div>
-      <div style="margin: 1rem;">
+
+      <div class="field">
         <label class="i18n" data-i18n="up_down" for="volume">volume up/down: </label>
-        <input type="number" id="volume" name="volume" min="1" max="100" value="5" style="width: 3rem;text-align: center;"><label for="volume">
-          %</label>
+        <div class="field-control">
+          <input type="number" id="volume" name="volume" min="1" max="100" value="5">
+          <span class="unit">%</span>
+        </div>
       </div>
-      <div style="margin: 1rem;">
+
+      <div class="field">
         <label for="list" class="i18n" data-i18n="list">keep in pip when play list: </label>
         <input type="checkbox" id="list" name="list">
       </div>
 
-      <div style="margin: 1rem;">
-        <button id="shortcut" class="i18n" data-i18n="shortcut">shortcut settings</button>
+      <div class="actions">
+        <button id="shortcut" type="button" class="btn i18n" data-i18n="shortcut">shortcut settings</button>
+        <div class="actions-right">
+          <span id="save-status" class="status-text" role="status" hidden></span>
+          <span id="save-error" class="status-text is-error" role="alert" hidden></span>
+          <button id="ok" type="button" class="btn btn-primary i18n" data-i18n="ok" disabled>ok</button>
+        </div>
       </div>
-    </div>
-    <div style="flex: 0 0 auto; align-items: flex-end; display: flex; margin: 1rem;">
-      <span id="save-error" role="alert" hidden></span>
-      <button id="ok" class="i18n" data-i18n="ok" style="width: 5rem; height: 3rem;" disabled></button>
-    </div>
-  </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title" data-i18n="edge_shortcut_title">Edge Restricted Shortcut Helper</h2>
+
+      <div class="notice" data-i18n="edge_shortcut_notice">
+        Note: In Microsoft Edge's shortcuts page, many key combinations are restricted and cannot be bound directly, and extension pages cannot modify browser shortcuts directly. If you want a "Global" shortcut, switching scope in Edge validates and clears restricted shortcuts—first bind any allowed shortcut and switch its scope to "Global" in edge://extensions/shortcuts, then run the generated command below to override it.
+      </div>
+
+      <div class="stack-field">
+        <label class="stack-label" for="edge-command" data-i18n="command_label">Command</label>
+        <select id="edge-command"></select>
+      </div>
+
+      <div class="stack-field">
+        <label class="stack-label" for="edge-shortcut" data-i18n="shortcut_input_label">Shortcut</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="edge-shortcut"
+            readonly
+            autocomplete="off"
+            data-i18n-placeholder="shortcut_placeholder"
+            placeholder="Focus here and press Modifier + Any key"
+          >
+          <button id="clear-shortcut" type="button" class="btn" data-i18n="clear_shortcut">Clear</button>
+        </div>
+        <div id="shortcut-hint" class="hint" role="status"></div>
+      </div>
+
+      <div class="stack-field">
+        <label class="stack-label" data-i18n="generated_command_label">Generated Command</label>
+        <pre id="generated-command" class="code-box is-empty"></pre>
+      </div>
+
+      <div class="actions">
+        <button id="open-extensions" type="button" class="btn" data-i18n="open_extensions">Open Extensions Page</button>
+        <div class="actions-right">
+          <span id="copy-status" class="status-text" role="status" hidden></span>
+          <button id="copy-command" type="button" class="btn btn-primary" data-i18n="copy_command" disabled>Copy Command</button>
+        </div>
+      </div>
+
+      <p class="steps" data-i18n="manual_steps">
+        Steps: 1. (For Global scope) First bind an allowed shortcut in edge://extensions/shortcuts and switch its scope to "Global". 2. Capture your desired shortcut above and click "Copy Command". 3. Open edge://extensions, enable Developer mode, press F12 for Console, paste and run the command, then verify in edge://extensions/shortcuts.
+      </p>
+    </section>
+  </main>
+
   <script src="settings.js"></script>
   <script src="options.js"></script>
 </body>

@@ -22,22 +22,10 @@
   },
   "commands": {
     "backward": {
-      "description": "__MSG_backward__",
-      "suggested_key": {
-        "windows": "Ctrl+Left",
-        "mac": "Command+Left",
-        "chromeos": "Ctrl+Left",
-        "linux": "Ctrl+Left"
-      }
+      "description": "__MSG_backward__"
     },
     "forward": {
-      "description": "__MSG_forward__",
-      "suggested_key": {
-        "windows": "Ctrl+Right",
-        "mac": "Command+Right",
-        "chromeos": "Ctrl+Right",
-        "linux": "Ctrl+Right"
-      }
+      "description": "__MSG_forward__"
     },
     "volumeUp": {
       "description": "__MSG_volumeUp__"
@@ -52,13 +40,7 @@
       "description": "__MSG_reopen__"
     },
     "play": {
-      "description": "__MSG_playPause__",
-      "suggested_key": {
-        "windows": "Ctrl+Space",
-        "mac": "Command+Space",
-        "chromeos": "Ctrl+Space",
-        "linux": "Ctrl+Space"
-      }
+      "description": "__MSG_playPause__"
     }
   },
   "options_ui": {
