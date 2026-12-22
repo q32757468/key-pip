@@ -1,0 +1,96 @@
+name: Publish to Microsoft Edge Add-ons
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: 'Notes for certification (optional; merged with default test guide)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Build and verify package.zip only without submitting to Edge Add-ons'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-edge-addons
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate manifest and version
+        id: manifest
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('package/manifest.json', 'utf8'));
+            if (!m.version || typeof m.version !== 'string') {
+              throw new Error('Missing valid version in package/manifest.json');
+            }
+            if (m.manifest_version !== 3) {
+              throw new Error('Expected manifest_version 3');
+            }
+            console.log(m.version.trim());
+          ")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Detected manifest version: $VERSION"
+
+          if [ "$EVENT_NAME" = "release" ] && [ -n "$RELEASE_TAG" ]; then
+            TAG_VERSION="${RELEASE_TAG#v}"
+            if [ "$TAG_VERSION" != "$VERSION" ]; then
+              echo "::error::Release tag ($RELEASE_TAG) does not match package/manifest.json version ($VERSION)."
+              exit 1
+            fi
+          fi
+
+      - name: Build package.zip
+        run: |
+          rm -f package.zip
+          (cd package && zip -r -9 ../package.zip . -x "*.DS_Store" "__MACOSX/*")
+          unzip -l package.zip
+
+      - name: Upload package.zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: keypip-edge-${{ steps.manifest.outputs.version }}
+          path: package.zip
+          retention-days: 30
+
+      - name: Attach package.zip to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" package.zip --clobber
+
+      - name: Publish to Microsoft Edge Add-ons Store
+        if: ${{ github.event_name == 'release' || !inputs.dry_run }}
+        env:
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          PACKAGE_PATH: package.zip
+          EXTENSION_VERSION: ${{ steps.manifest.outputs.version }}
+          PUBLISH_NOTES: ${{ github.event_name == 'release' && github.event.release.body || inputs.notes }}
+        run: node scripts/publish-edge.mjs
